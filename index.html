@@ -83,11 +83,13 @@ main.show .card{animation:rise .9s cubic-bezier(.2,.8,.2,1) both}
 .meta{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.84rem;margin-bottom:14px}
 .meta span:last-child{color:var(--muted)}
 .quote{border-left:2px solid var(--accent);padding-left:12px;color:#e8c4d4;font-style:italic;font-size:.85rem;margin:0 0 18px}
-.btns{display:flex;flex-wrap:wrap;gap:8px}
-.pill{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--line);background:transparent;color:var(--text);font:500 .82rem "Be Vietnam Pro",sans-serif;padding:8px 14px;border-radius:999px;cursor:pointer;text-decoration:none;transition:.2s}
+.btns{display:flex;flex-wrap:nowrap;gap:6px}
+.pill{display:inline-flex;align-items:center;justify-content:center;gap:6px;flex:1 1 0;min-width:0;white-space:nowrap;border:1px solid var(--line);background:transparent;color:var(--text);font:500 .82rem "Be Vietnam Pro",sans-serif;padding:8px 10px;border-radius:999px;cursor:pointer;text-decoration:none;transition:.2s}
 .pill:hover{border-color:var(--accent)}
 .pill.main{background:var(--accent);color:var(--accent-ink);border-color:var(--accent);font-weight:600}
 .pill.icon{padding:8px 11px}
+.btns .ico{width:20px;height:20px}
+.btns .pill.noico .lbl{display:inline!important}
 .side{display:grid;gap:14px;grid-template-rows:auto 1fr}
 .pad{padding:18px 20px}
 .row{display:flex;justify-content:space-between;align-items:center}
@@ -136,11 +138,20 @@ footer{display:flex;justify-content:space-between;margin-top:20px;font-size:.72r
 footer b{font-weight:600}
 
 /* player */
-.player{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:10;display:flex;align-items:center;gap:12px;background:#1f111899;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:6px 18px 6px 6px;opacity:0;transition:.8s .4s}
+.player{position:fixed;left:50%;bottom:calc(26px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:10;display:flex;align-items:center;gap:8px;max-width:calc(100vw - 20px);background:#1f111899;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:999px;padding:6px 18px 6px 6px;opacity:0;transition:.8s .4s}
 .player.show{opacity:1}
 .play{width:36px;height:36px;border-radius:50%;border:0;background:var(--accent);color:var(--accent-ink);cursor:pointer;display:grid;place-items:center}
-.track b{display:block;font-size:.75rem;line-height:1.2}
+.track{min-width:0;max-width:150px}
+.track b,.track small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.track b{font-size:.75rem;line-height:1.2}
 .track small{font-size:.68rem;color:var(--muted)}
+.ctl{width:30px;height:30px;border-radius:50%;border:0;background:transparent;color:var(--text);cursor:pointer;display:grid;place-items:center;padding:0;transition:.2s}
+.ctl:hover{background:rgba(255,183,209,.16)}
+.ctl svg{width:16px;height:16px;fill:currentColor}
+.ctl.shuf{color:var(--muted)}
+.ctl.shuf.on{color:var(--accent)}
+.player.single .ctl{display:none}
+.ctl:focus-visible,.play:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .eq{display:flex;gap:2px;align-items:flex-end;height:14px}
 .eq i{width:3px;background:var(--accent);border-radius:2px;height:4px}
 .playing .eq i{animation:eq .9s infinite ease-in-out}
@@ -152,6 +163,11 @@ footer b{font-weight:600}
   .bottom{grid-template-columns:1fr 1fr}
   .skills{grid-column:span 2}
   .bubble{left:116px}
+}
+@media (max-width:560px){
+  .btns .pill:not(.noico) .lbl{display:none}
+  .btns .pill{padding:9px 8px}
+  .btns .ico{width:22px;height:22px}
 }
 </style>
 </head>
@@ -234,13 +250,13 @@ footer b{font-weight:600}
         <div class="bubble" id="bubble" hidden></div>
         <h2 id="pname">demthanhpho</h2>
         <div class="handle mono" id="handle">@demthanhpho</div>
-        <div class="meta"><span>📍 Việt Nam</span></div>
+        <div class="meta"><span>📍 Vietnam</span></div>
         <p class="quote">“want peace, Israel”</p>
         <div class="btns">
-          <a class="pill main" id="dcLink" href="https://discord.com/" target="_blank" rel="noopener"><img class="ico" src="src/icons/discord-icon.ico" alt="" onerror="this.remove()" style="filter:brightness(0)"> Discord</a>
-          <a class="pill" href="https://github.com/3z03" target="_blank" rel="noopener"><img class="ico" src="src/icons/github-icon.ico" alt="" onerror="this.remove()"> GitHub</a>
-          <a class="pill" href="https://steamcommunity.com/profiles/76561199414714522/" target="_blank" rel="noopener"><img class="ico" src="src/icons/steam-icon.ico" alt="" onerror="this.remove()"> Steam</a>
-          <a class="pill" href="https://www.facebook.com/demthanhpho" target="_blank" rel="noopener"><img class="ico" src="src/icons/facebook-icon.ico" alt="" onerror="this.remove()"> Facebook</a>
+          <a class="pill main" id="dcLink" href="https://discord.com/" target="_blank" rel="noopener" aria-label="Discord" title="Discord"><img class="ico" src="src/icons/discord-icon.ico" alt="" onerror="this.parentNode.classList.add('noico');this.remove()" style="filter:brightness(0)"><span class="lbl">Discord</span></a>
+          <a class="pill" href="https://github.com/3z03" target="_blank" rel="noopener" aria-label="GitHub" title="GitHub"><img class="ico" src="src/icons/github-icon.ico" alt="" onerror="this.parentNode.classList.add('noico');this.remove()"><span class="lbl">GitHub</span></a>
+          <a class="pill" href="https://steamcommunity.com/profiles/76561199414714522/" target="_blank" rel="noopener" aria-label="Steam" title="Steam"><img class="ico" src="src/icons/steam-icon.ico" alt="" onerror="this.parentNode.classList.add('noico');this.remove()"><span class="lbl">Steam</span></a>
+          <a class="pill" href="https://www.facebook.com/demthanhpho" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook"><img class="ico" src="src/icons/facebook-icon.ico" alt="" onerror="this.parentNode.classList.add('noico');this.remove()"><span class="lbl">Facebook</span></a>
         </div>
       </div>
     </div>
@@ -259,7 +275,7 @@ footer b{font-weight:600}
         <div class="team">
           <a class="trow" href="https://www.facebook.com/profile.php?id=61596144776919" target="_blank" rel="noopener"><span><img class="ico" src="src/icons/facebook-icon.ico" alt="" onerror="this.remove()"> Facebook</span><i>↗</i></a>
           <a class="trow" href="https://www.tiktok.com/@gaygang36" target="_blank" rel="noopener"><span><img class="ico" src="src/icons/tiktok-icon.ico" alt="" onerror="this.remove()"> Tiktok</span><i>↗</i></a>
-          <div class="trow"><span><img class="ico" src="src/icons/discord-icon.ico" alt="" onerror="this.remove()" style="filter:brightness(0)"> <s>Discord</s></span></div>
+          <div class="trow"><span><img class="ico" src="src/icons/discord-icon.ico" alt="" onerror="this.remove()"> <s>Discord</s></span></div>
         </div>
       </div>
     </div>
@@ -290,17 +306,25 @@ footer b{font-weight:600}
 
 <!-- Trình phát nhạc -->
 <div class="player" id="player">
+  <button class="ctl" id="prev" aria-label="Bài trước" title="Bài trước"><svg viewBox="0 0 24 24"><path d="M6 5h2v14H6zM20 5v14L9.5 12z"/></svg></button>
   <button class="play" id="play" aria-label="Phát / tạm dừng">▶</button>
-  <div class="track"><b>Đêm thành phố</b><small>Lope Dope</small></div>
+  <button class="ctl" id="next" aria-label="Bài sau" title="Bài sau"><svg viewBox="0 0 24 24"><path d="M16 5h2v14h-2zM4 5v14l10.5-7z"/></svg></button>
+  <div class="track"><b id="tTitle">...</b><small id="tArtist"></small></div>
   <div class="eq"><i></i><i></i><i></i></div>
-  <audio id="audio" loop></audio>
+  <button class="ctl shuf" id="shuf" aria-label="Phát ngẫu nhiên" title="Phát ngẫu nhiên"><svg viewBox="0 0 24 24"><path d="M16 4h5v5l-1.8-1.8-3.2 3.2-1.4-1.4 3.2-3.2zM3 6h4.5l9.3 11.4L21 20.6 19.6 22l-1.6-1.6H15l-3.2-3.9-3.4-4.1H3zM3 16h3.5l1.8-2.2 1.4 1.7L7.5 18H3zM18.8 15L21 17.2l-2.2 2.2-1.4-1.4 .8-.8h-2.2l-1.6-2h3.8l-.8-.8z"/></svg></button>
+  <audio id="audio" preload="auto"></audio>
 </div>
 
 <script>
 // ====== CẤU HÌNH NHANH ======
 var SYNC_DISCORD = true;                // true = tự lấy tên, avatar, @username, trạng thái từ Discord (cần điền DISCORD_ID)
 var DISCORD_ID = "957879740457447475";                   // ID số Discord của bạn (xem hướng dẫn bên dưới); để trống = không bật trạng thái thật
-var MUSIC_SRC = "src/music/dem-thanh-pho.mp3";                    // đường dẫn file mp3 của bạn, ví dụ "nhac.mp3"
+// --- Danh sách nhạc: thêm bao nhiêu bài cũng được, mỗi bài một dòng {title, artist, src} ---
+var PLAYLIST = [
+  {title: "Đêm thành phố", artist: "Lope Dope", src: "src/music/dem-thanh-pho.mp3"},
+  {title: "Jealousy", artist: "3rd Coast", src: "src/music/jealousy.mp3"},
+];
+var SHUFFLE = true;                    // true = phát ngẫu nhiên (người nghe vẫn bật/tắt được bằng nút 🔀)
 var FAVICON_SPIN = true;              // true = hoa anh đào ở tab trình duyệt xoay nhẹ; false = đứng yên
 // --- Hình ảnh (đường dẫn file cùng thư mục hoặc link; để trống "" = dùng hình hồng mặc định) ---
 var INTRO_IMAGE  = "";                 // ảnh nền MÀN HÌNH CHỜ (trước khi bấm Open), ví dụ "cho.jpg"
@@ -372,16 +396,88 @@ if (AVATAR_IMAGE) document.getElementById('avatar').innerHTML = '<img alt="" src
 
 var intro = document.getElementById('intro'), main = document.getElementById('main'),
     player = document.getElementById('player'), audio = document.getElementById('audio'),
-    playBtn = document.getElementById('play'), playing = false;
+    playBtn = document.getElementById('play'), playing = false,
+    tTitle = document.getElementById('tTitle'), tArtist = document.getElementById('tArtist'),
+    shufBtn = document.getElementById('shuf');
 
+// ====== TRÌNH PHÁT NHẠC (nhiều bài, tua tới/lui, ngẫu nhiên) ======
+var shuffle = !!SHUFFLE, queue = [], qpos = 0, lastIdx = -1, errCount = 0;
+var hasList = Array.isArray(PLAYLIST) && PLAYLIST.length > 0;
+player.classList.toggle('single', !hasList || PLAYLIST.length < 2);
+audio.volume = 0.3;
+audio.loop = hasList && PLAYLIST.length === 1;
+
+function buildQueue(cur){
+  var idx = PLAYLIST.map(function(_, i){ return i; });
+  if (shuffle) {
+    for (var i = idx.length - 1; i > 0; i--) { var j = Math.floor(Math.random() * (i + 1)), t = idx[i]; idx[i] = idx[j]; idx[j] = t; }
+    if (cur != null && cur >= 0) { idx.splice(idx.indexOf(cur), 1); idx.unshift(cur); }
+    else if (idx.length > 1 && idx[0] === lastIdx) { var t2 = idx[0]; idx[0] = idx[1]; idx[1] = t2; }  // không lặp lại bài vừa phát
+    qpos = 0;
+  } else {
+    qpos = cur != null && cur >= 0 ? cur : 0;
+  }
+  queue = idx;
+}
+function loadTrack(autoplay){
+  var i = queue[qpos], tr = PLAYLIST[i];
+  lastIdx = i;
+  audio.src = tr.src;
+  tTitle.textContent = tr.title || 'No name';
+  tArtist.textContent = tr.artist || '';
+  if ('mediaSession' in navigator && window.MediaMetadata) {
+    try { navigator.mediaSession.metadata = new MediaMetadata({title: tr.title || '', artist: tr.artist || ''}); } catch(e){}
+  }
+  if (autoplay) { var pr = audio.play(); if (pr && pr.catch) pr.catch(function(){}); }
+}
+function nextTrack(){
+  if (!hasList) return;
+  if (qpos + 1 >= queue.length) buildQueue(null); else qpos++;
+  loadTrack(playing);
+}
+function prevTrack(){
+  if (!hasList) return;
+  if (audio.currentTime > 3 || PLAYLIST.length < 2) { audio.currentTime = 0; return; }   // đã nghe quá 3 giây thì nhấn lần đầu sẽ phát lại từ đầu
+  qpos = qpos > 0 ? qpos - 1 : queue.length - 1;
+  loadTrack(playing);
+}
 function setPlaying(p){
   playing = p;
   player.classList.toggle('playing', p);
   playBtn.textContent = p ? '❚❚' : '▶';
-  if (MUSIC_SRC) { try { p ? audio.play() : audio.pause(); } catch(e){} }
+  if (hasList) {
+    if (p) { var pr = audio.play(); if (pr && pr.catch) pr.catch(function(){ playing = false; player.classList.remove('playing'); playBtn.textContent = '▶'; }); }
+    else audio.pause();
+  }
 }
-if (MUSIC_SRC) audio.src = MUSIC_SRC;
-audio.volume = 0.3;
+function setShuffle(on){
+  shuffle = on;
+  shufBtn.classList.toggle('on', on);
+  shufBtn.setAttribute('aria-pressed', String(on));
+  if (hasList) buildQueue(queue.length ? queue[qpos] : null);   // giữ nguyên bài đang phát
+}
+if (hasList) {
+  shufBtn.classList.toggle('on', shuffle);
+  shufBtn.setAttribute('aria-pressed', String(shuffle));
+  buildQueue(null);          // chọn bài đầu tiên (ngẫu nhiên nếu bật shuffle)
+  loadTrack(false);
+  audio.addEventListener('ended', nextTrack);
+  audio.addEventListener('playing', function(){ errCount = 0; });
+  audio.addEventListener('error', function(){          // file lỗi/không tìm thấy: tự nhảy sang bài khác
+    if (PLAYLIST.length > 1 && errCount < PLAYLIST.length) { errCount++; nextTrack(); }
+  });
+  document.getElementById('next').addEventListener('click', nextTrack);
+  document.getElementById('prev').addEventListener('click', prevTrack);
+  shufBtn.addEventListener('click', function(){ setShuffle(!shuffle); });
+  if ('mediaSession' in navigator) {
+    try {
+      navigator.mediaSession.setActionHandler('nexttrack', nextTrack);
+      navigator.mediaSession.setActionHandler('previoustrack', prevTrack);
+    } catch(e){}
+  }
+} else {
+  tTitle.textContent = 'No music yet';
+}
 
 document.getElementById('open').addEventListener('click', function(){
   var r = this.getBoundingClientRect(), x = r.left + r.width / 2, y = r.top + r.height / 2;
@@ -454,7 +550,7 @@ function actImg(a){
   }
   return (id && appIcons[id]) || '';
 }
-var ACT_TAGS = {0:'🎮 ĐANG CHƠI', 1:'📡 ĐANG PHÁT TRỰC TIẾP', 3:'📺 ĐANG XEM', 5:'🏆 THI ĐẤU'};
+var ACT_TAGS = {0:'🎮 PLAYING', 1:'📡 STREAMING NOW', 3:'📺 WATCHING', 5:'🏆 COMPETING'};
 
 function esc(s){
   return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){
@@ -463,7 +559,7 @@ function esc(s){
 }
 function elapsed(start){
   var m = Math.max(0, Math.floor((Date.now() - start) / 60000));
-  return m < 60 ? m + ' phút' : Math.floor(m / 60) + ' giờ ' + (m % 60) + ' phút';
+  return m < 60 ? m + ' minutes' : Math.floor(m / 60) + ' hours ' + (m % 60) + ' minutes';
 }
 
 function renderPresence(d){
@@ -507,7 +603,7 @@ function renderPresence(d){
 
   if (d.listening_to_spotify && d.spotify) {
     var sp = d.spotify;
-    rn.innerHTML = '<div class="rn-tag">🎧 ĐANG NGHE SPOTIFY</div><div class="rn-row">' +
+    rn.innerHTML = '<div class="rn-tag">🎧 LISTENING TO SPOTIFY</div><div class="rn-row">' +
       '<img class="rn-art" alt="" src="' + esc(sp.album_art_url) + '"><div><b>' + esc(sp.song) + '</b><p>' + esc(sp.artist) + '</p></div></div>';
   } else if (game) {
     var line = [game.details, game.state].filter(Boolean).map(esc).join(' · ');
@@ -518,7 +614,7 @@ function renderPresence(d){
       '<div><b>' + esc(game.name) + '</b>' +
       (line ? '<p>' + line + '</p>' : '') + (time ? '<p>' + time + '</p>' : '') + '</div></div>';
   } else if (custom && (custom.state || custom.emoji)) {
-    rn.innerHTML = '<div class="rn-tag">💬 TRẠNG THÁI</div><div class="rn-row"><div><b>' +
+    rn.innerHTML = '<div class="rn-tag">💬 STATUS</div><div class="rn-row"><div><b>' +
       esc((custom.emoji && custom.emoji.name ? custom.emoji.name + ' ' : '') + (custom.state || '')) + '</b></div></div>';
   } else {
     rn.innerHTML = IDLE_HTML;
@@ -545,10 +641,10 @@ if (DISCORD_ID) {
   setInterval(function(){ if (lastPresence) renderPresence(lastPresence); }, 30000);
 }
 
-// ====== ĐẾM CÁNH HOA BẮT ĐƯỢC (lưu trên trình duyệt, không dùng dịch vụ ngoài) ======
+// ====== ĐẾM CÁNH HOA BẮT ĐƯỢC (không lưu, mỗi lần tải lại trang sẽ về 0) ======
 (function(){
   var box = document.getElementById('petals'), label = document.getElementById('petalCount'), n = 0;
-  try { n = parseInt(localStorage.getItem('petalsCaught'), 10) || 0; } catch(e){}
+  try { localStorage.removeItem('petalsCaught'); } catch(e){}  // xoá số cũ đã lưu từ phiên bản trước
   function show(){ if (n > 0) label.textContent = '🌸 ' + n.toLocaleString('en-US') + (n === 1 ? ' petal' : ' petals') + ' caught'; }
   function drop(el, ms){ setTimeout(function(){ el.remove(); }, ms); }
   show();
@@ -579,7 +675,6 @@ if (DISCORD_ID) {
     el.style.setProperty('--dl', '0s');
     el.style.animation = 'none'; void el.offsetWidth; el.style.animation = '';
     n++; show();
-    try { localStorage.setItem('petalsCaught', String(n)); } catch(x){}
     label.classList.remove('bump'); void label.offsetWidth; label.classList.add('bump');
   });
 })();
